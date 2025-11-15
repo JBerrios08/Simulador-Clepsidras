@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Clepsidras</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Simulador de Clepsidras</h1>
+  </header>
+
+  <main class="layout">
+    <section class="controls">
+      <h2>Controles</h2>
+
+      <div class="control-group">
+        <label for="mode">Tipo de clepsidra</label>
+        <select id="mode">
+          <option value="outflow">Salida (se vacían)</option>
+          <option value="inflow">Entrada (se llenan)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="heightSlider">
+          Altura de referencia:
+          <span id="heightValue">0.80</span> m
+        </label>
+        <input
+          type="range"
+          id="heightSlider"
+          min="0.20"
+          max="1.50"
+          step="0.05"
+          value="0.80"
+        />
+      </div>
+
+      <div class="control-group">
+        <label for="radiusSlider">
+          Radio del recipiente:
+          <span id="radiusValue">0.12</span> m
+        </label>
+        <input
+          type="range"
+          id="radiusSlider"
+          min="0.05"
+          max="0.25"
+          step="0.01"
+          value="0.12"
+        />
+      </div>
+
+      <div class="control-group">
+        <label for="orificeSlider">
+          Radio del orificio:
+          <span id="orificeValue">0.010</span> m
+        </label>
+        <input
+          type="range"
+          id="orificeSlider"
+          min="0.002"
+          max="0.020"
+          step="0.001"
+          value="0.010"
+        />
+      </div>
+
+      <h3>Fluidos</h3>
+
+      <div class="control-group">
+        <label for="fluidA">Fluido clepsidra A</label>
+        <select id="fluidA">
+          <option value="water">Agua</option>
+          <option value="lightOil">Aceite ligero</option>
+          <option value="heavyOil">Aceite pesado</option>
+          <option value="honey">Fluido espeso</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="fluidB">Fluido clepsidra B</label>
+        <select id="fluidB">
+          <option value="water">Agua</option>
+          <option value="lightOil">Aceite ligero</option>
+          <option value="heavyOil" selected>Aceite pesado</option>
+          <option value="honey">Fluido espeso</option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn">Iniciar</button>
+        <button id="pauseBtn">Pausar</button>
+        <button id="resetBtn">Reiniciar</button>
+      </div>
+
+      <div class="readouts">
+        <h3>Lecturas</h3>
+        <p>Tiempo simulado: <span id="timeReadout">0.0</span> s</p>
+
+        <p>Altura A: <span id="heightReadoutA">0.80</span> m</p>
+        <p>Altura B: <span id="heightReadoutB">0.80</span> m</p>
+
+        <p>Tiempo total A: <span id="finishTimeA">-</span> s</p>
+        <p>Tiempo total B: <span id="finishTimeB">-</span> s</p>
+
+        <p>Densidad A: <span id="densityReadoutA">1000</span> kg/m³</p>
+        <p>Densidad B: <span id="densityReadoutB">900</span> kg/m³</p>
+      </div>
+    </section>
+
+    <section class="visual">
+      <canvas id="simCanvas" width="500" height="400"></canvas>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Cristina Umanzor · Rafael Majano · Ricardo Martinez · Jaime Berrios</small>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
